@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Archivos con datos secretos (se entregan aparte)
+.env
+.env.*
+!.env.example
+
+# Compilados y registros
+dist/
+*.log
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+{
+  "name": "felinos-back",
+  "version": "1.0.0",
+  "description": "API REST de adopcion de felinos (Parcial Aplicaciones Hibridas)",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=.env main.js",
+    "start": "node --env-file=.env main.js",
+    "seed": "node --env-file=.env seed.js",
+    "admin": "node --env-file=.env admin.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.6.0",
+    "zod": "^4.6.7"
+  }
+}

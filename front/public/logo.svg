@@ -1,0 +1,15 @@
+<svg width="3000" height="3000" viewBox="0 0 3000 3000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1861_126)">
+<circle cx="1500" cy="1500" r="1500" fill="#141617"/>
+<circle cx="1500" cy="1810" r="750" fill="#B86200"/>
+<circle cx="1830" cy="690" r="250" fill="#D38453"/>
+<circle cx="2375" cy="1020" r="250" fill="#D38453"/>
+<circle cx="1170" cy="690" r="250" fill="#D38453"/>
+<circle cx="625" cy="1020" r="250" fill="#D38453"/>
+</g>
+<defs>
+<clipPath id="clip0_1861_126">
+<rect width="3000" height="3000" fill="white"/>
+</clipPath>
+</defs>
+</svg>
