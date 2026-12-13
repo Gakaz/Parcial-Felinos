@@ -1,8 +1,15 @@
 # 🐾 Felinos en adopción
 
-Proyecto fullstack **MERN** (MongoDB, Express, React y Node.js) para el **Parcial 2 de Aplicaciones Híbridas** (Tecnicatura Superior en Diseño y Programación Web, Da Vinci, 2026). Con el mismo backend se cubren también las consignas del **Parcial 1**.
+Proyecto fullstack **MERN** (MongoDB, Express, React y Node.js) para el **Final de Aplicaciones Híbridas**, que continúa el Parcial 2 (Tecnicatura Superior en Diseño y Programación Web, Da Vinci, 2026). Con el mismo backend se cubren también las consignas del **Parcial 1**.
 
 **Alumno:** Mateo Bordiola
+
+## Proyecto publicado (Render)
+
+- **Web:** https://felinos-web-bordiola.onrender.com
+- **API:** https://felinos-api-bordiola.onrender.com/api
+
+Es el plan gratuito: si la API estuvo un rato sin uso, la primera carga puede tardar alrededor de un minuto.
 
 ## De qué trata
 
@@ -148,7 +155,7 @@ front/src/
 
 ## Cumplimiento de las consignas
 
-**Parcial 2**
+**Parcial 2 y Final**
 
 - API REST separada del frontend, con autenticación JWT y contraseñas encriptadas (bcrypt)
 - Usuarios y dos entidades más (refugios y felinos) con CRUD completo, en MongoDB
@@ -156,6 +163,8 @@ front/src/
 - React con componentes funcionales, hooks, Context (sesión), Router y estado
 - Vistas separadas de la lógica de la API (`front/src/services`)
 - Validación de datos en backend y en frontend (zod)
+- BackOffice (panel de administración de usuarios, refugios y felinos) y FrontOffice
+- Backend y frontend publicados en Render
 
 **Parcial 1** (resuelto con este mismo backend)
 
