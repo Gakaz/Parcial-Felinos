@@ -28,3 +28,36 @@ export async function perfil(req, res) {
     responderError(res, error)
   }
 }
+
+export async function listar(req, res) {
+  try {
+    res.status(200).json(await usuariosService.listarUsuarios())
+  } catch (error) {
+    responderError(res, error)
+  }
+}
+
+export async function obtener(req, res) {
+  try {
+    res.status(200).json(await usuariosService.obtenerPerfil(req.params.id))
+  } catch (error) {
+    responderError(res, error)
+  }
+}
+
+export async function actualizar(req, res) {
+  try {
+    res.status(200).json(await usuariosService.actualizarUsuario(req.params.id, req.body, req.usuario))
+  } catch (error) {
+    responderError(res, error)
+  }
+}
+
+export async function eliminar(req, res) {
+  try {
+    await usuariosService.eliminarUsuario(req.params.id, req.usuario)
+    res.status(200).json({ mensaje: "Usuario eliminado" })
+  } catch (error) {
+    responderError(res, error)
+  }
+}

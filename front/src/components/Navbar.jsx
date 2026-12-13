@@ -53,6 +53,11 @@ export default function Navbar() {
                     Hola, {usuario.nombre}
                     {usuario.rol === "admin" ? " (admin)" : ""}
                   </span>
+                  {usuario.rol === "admin" && (
+                    <NavLink to="/admin" onClick={cerrar}>
+                      Panel de administración
+                    </NavLink>
+                  )}
                   <NavLink to="/felinos/nuevo" onClick={cerrar}>
                     Agregar felino
                   </NavLink>

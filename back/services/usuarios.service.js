@@ -35,6 +35,54 @@ export async function obtenerPerfil(id) {
   return usuario
 }
 
+// Datos actuales del usuario del token (lo usa el middleware de autenticación)
+export async function buscarSesion(id) {
+  const usuario = await usuarios.findOne({ _id: new ObjectId(id) })
+  if (!usuario) return null
+  return { id: usuario._id.toString(), nombre: usuario.nombre, email: usuario.email, rol: usuario.rol ?? "user" }
+}
+
+// --- CRUD de usuarios (solo lo usa el admin) ---
+
+export async function listarUsuarios() {
+  // projection password: 0 = nunca devolvemos la contraseña, ni siquiera encriptada
+  return usuarios.find({}, { projection: { password: 0 } }).sort({ nombre: 1 }).toArray()
+}
+
+export async function actualizarUsuario(id, datos, quienPide) {
+  const cambios = { ...datos }
+  if (Object.keys(cambios).length === 0) {
+    throw new ErrorHTTP(400, "No se enviaron campos para actualizar")
+  }
+  // Evita que el admin se quite su propio rol y se quede afuera del panel
+  if (id.toLowerCase() === quienPide.id && cambios.rol === "user") {
+    throw new ErrorHTTP(400, "No podés quitarte tu propio rol de admin")
+  }
+  if (cambios.email) cambios.email = cambios.email.toLowerCase()
+
+  let actualizado
+  try {
+    actualizado = await usuarios.findOneAndUpdate(
+      { _id: new ObjectId(id) },
+      { $set: cambios },
+      { returnDocument: "after", projection: { password: 0 } }
+    )
+  } catch (error) {
+    if (error.code === 11000) throw new ErrorHTTP(409, "Ese email ya está registrado")
+    throw error
+  }
+  if (!actualizado) throw new ErrorHTTP(404, "Usuario no encontrado")
+  return actualizado
+}
+
+export async function eliminarUsuario(id, quienPide) {
+  if (id.toLowerCase() === quienPide.id) {
+    throw new ErrorHTTP(400, "No podés eliminar tu propia cuenta")
+  }
+  const { deletedCount } = await usuarios.deleteOne({ _id: new ObjectId(id) })
+  if (deletedCount === 0) throw new ErrorHTTP(404, "Usuario no encontrado")
+}
+
 // Crea el usuario admin. Si el email ya existe, solo se asegura de que tenga rol admin
 // (no le cambia la contraseña).
 export async function asegurarAdmin({ nombre, email, password }) {

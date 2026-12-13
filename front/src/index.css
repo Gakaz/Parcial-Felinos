@@ -427,3 +427,44 @@ textarea {
 .subtitulo {
   margin-top: 36px;
 }
+
+/* ---------- Panel de administración ---------- */
+.pestanias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pestanias a {
+  padding: 8px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--tarjeta);
+}
+.pestanias a.active {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+.tabla-scroll {
+  overflow-x: auto;
+}
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--tarjeta);
+}
+.tabla th,
+.tabla td {
+  border-bottom: 1px solid var(--borde);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+.tabla-acciones {
+  white-space: nowrap;
+}
+.tabla-acciones > * + * {
+  margin-left: 8px;
+}

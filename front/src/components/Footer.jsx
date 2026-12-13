@@ -8,7 +8,7 @@ export default function Footer() {
           <img src="/logo.svg" alt="" className="logo" />
           <span>Felinos en adopción</span>
         </Link>
-        <p>Proyecto del Parcial 2 de Aplicaciones Híbridas · Tecnicatura Superior en Diseño y Programación Web</p>
+        <p>Proyecto del Final de Aplicaciones Híbridas · Tecnicatura Superior en Diseño y Programación Web</p>
         <p>© 2026 Felinos en adopción</p>
       </div>
     </footer>

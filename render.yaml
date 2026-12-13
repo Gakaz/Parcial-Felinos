@@ -1,0 +1,32 @@
+# Configuración del deploy en Render (hosting gratuito).
+# Los valores con "sync: false" son secretos: se cargan a mano en Render y no van a GitHub.
+services:
+  - type: web
+    name: felinos-api-bordiola
+    runtime: node
+    plan: free
+    rootDir: back
+    buildCommand: npm ci
+    startCommand: node main.js
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+  - type: web
+    name: felinos-web-bordiola
+    runtime: static
+    rootDir: front
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://felinos-api-bordiola.onrender.com/api
+    routes:
+      # Para que al recargar /admin o /felinos no dé error 404
+      - type: rewrite
+        source: /*
+        destination: /index.html

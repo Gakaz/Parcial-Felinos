@@ -98,6 +98,10 @@ Base: `http://localhost:3333/api`. Las rutas que modifican datos necesitan el he
 | POST | `/usuarios` | Registro | Público |
 | POST | `/usuarios/login` | Login, devuelve el token JWT | Público |
 | GET | `/usuarios/me` | Datos del usuario logueado | Token |
+| GET | `/usuarios` | Listar usuarios | Admin |
+| GET | `/usuarios/:id` | Ver un usuario | Admin |
+| PATCH | `/usuarios/:id` | Editar nombre, email o rol | Admin |
+| DELETE | `/usuarios/:id` | Eliminar un usuario | Admin |
 | GET | `/secciones` | Lista de secciones | Público |
 | GET | `/felinos` | Lista de felinos. Filtros: `seccion`, `especie`, `nombre`, `refugio`, `adoptado` | Público |
 | GET | `/felinos/:id` | Un felino | Público |

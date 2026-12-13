@@ -1,11 +1,16 @@
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, Navigate } from "react-router-dom"
 import Navbar from "./components/Navbar.jsx"
 import Footer from "./components/Footer.jsx"
 import Home from "./pages/Home.jsx"
 import Felinos from "./pages/Felinos.jsx"
 import FelinoDetalle from "./pages/FelinoDetalle.jsx"
 import FelinoFormulario from "./pages/FelinoFormulario.jsx"
-import RutaProtegida from "./components/RutaProtegida.jsx"
+import PrivateRoute from "./components/PrivateRoute.jsx"
+import AdminLayout from "./pages/admin/AdminLayout.jsx"
+import AdminUsuarios from "./pages/admin/AdminUsuarios.jsx"
+import AdminUsuarioFormulario from "./pages/admin/AdminUsuarioFormulario.jsx"
+import AdminRefugios from "./pages/admin/AdminRefugios.jsx"
+import AdminFelinos from "./pages/admin/AdminFelinos.jsx"
 import Refugios from "./pages/Refugios.jsx"
 import RefugioDetalle from "./pages/RefugioDetalle.jsx"
 import RefugioFormulario from "./pages/RefugioFormulario.jsx"
@@ -25,17 +30,17 @@ export default function App() {
           <Route
             path="/felinos/nuevo"
             element={
-              <RutaProtegida>
+              <PrivateRoute>
                 <FelinoFormulario />
-              </RutaProtegida>
+              </PrivateRoute>
             }
           />
           <Route
             path="/felinos/:id/editar"
             element={
-              <RutaProtegida>
+              <PrivateRoute>
                 <FelinoFormulario />
-              </RutaProtegida>
+              </PrivateRoute>
             }
           />
           <Route path="/felinos/:id" element={<FelinoDetalle />} />
@@ -43,20 +48,36 @@ export default function App() {
           <Route
             path="/refugios/nuevo"
             element={
-              <RutaProtegida>
+              <PrivateRoute>
                 <RefugioFormulario />
-              </RutaProtegida>
+              </PrivateRoute>
             }
           />
           <Route
             path="/refugios/:id/editar"
             element={
-              <RutaProtegida>
+              <PrivateRoute>
                 <RefugioFormulario />
-              </RutaProtegida>
+              </PrivateRoute>
             }
           />
           <Route path="/refugios/:id" element={<RefugioDetalle />} />
+          {/* BackOffice: solo administradores */}
+          <Route
+            path="/admin"
+            element={
+              <PrivateRoute soloAdmin>
+                <AdminLayout />
+              </PrivateRoute>
+            }
+          >
+            <Route index element={<Navigate to="usuarios" replace />} />
+            <Route path="usuarios" element={<AdminUsuarios />} />
+            <Route path="usuarios/nuevo" element={<AdminUsuarioFormulario />} />
+            <Route path="usuarios/:id/editar" element={<AdminUsuarioFormulario />} />
+            <Route path="refugios" element={<AdminRefugios />} />
+            <Route path="felinos" element={<AdminFelinos />} />
+          </Route>
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="*" element={<NoEncontrada />} />
